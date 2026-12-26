@@ -427,7 +427,9 @@ PAGE = """<!doctype html>
 html{-webkit-text-size-adjust:100%}
 body{margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0e1116;color:#e7ecf3;
 font:13px/1.45 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;-webkit-text-size-adjust:100%}
-h1{font-size:14.5px;margin:0 0 2px;font-weight:600}
+h1{font-size:14.5px;margin:0 0 2px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1 .cs{font-size:11px;font-weight:600;color:#3ddc84;letter-spacing:1px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.hint{font-size:10px;color:#4a5766;text-align:center;margin:7px 0 0;letter-spacing:.4px}
 .sub{font-size:11px;color:#7b8794;margin-bottom:8px}
 .card{background:#171c24;border:1px solid #222a35;border-radius:12px;padding:8px 10px;margin-bottom:7px}
 .row{display:flex;justify-content:space-between;gap:8px;padding:2px 0;font-size:12px}
@@ -468,7 +470,7 @@ letter-spacing:.5px;font-variant-numeric:tabular-nums;word-break:break-all}
 .pill.sm{padding:2px 7px;font-size:10.5px}
 .last1{font-size:10.5px;color:#7b8794;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
-<h1>树莓派面板</h1>
+<h1><span>树莓派面板</span><span class="cs">DE BH2VLF</span></h1>
 <div class="sub" id="sub">连接中…</div>
 
 <div class="card">
@@ -511,8 +513,16 @@ letter-spacing:.5px;font-variant-numeric:tabular-nums;word-break:break-all}
   <button onclick="act('restart_dash')">重启面板</button>
   <button class="danger" onclick="rebootPi()">重启树莓派</button>
 </div>
+<div class="hint" id="lhint">BH2VLF</div>
 <script>
 const TOKEN = new URLSearchParams(location.search).get('token') || '__TOKEN__';
+(function(){
+  var el = document.getElementById('lhint');
+  if(!el) return;
+  var ua = navigator.userAgent || '';
+  var inApp = /PiDashApp/.test(ua) || /\bwv\b/.test(ua);
+  el.textContent = inApp ? '长按屏幕 · 改地址 / 重新搜索' : '长按改地址仅在 PiDash App 内生效';
+})();
 function txt(id,v,cls){const e=document.getElementById(id);e.textContent=v;if(cls)e.className=cls;}
 function msg(t,cls){var e=document.getElementById('msg');e.textContent=t;e.className='msg '+(cls||'');}
 function slotTxt(k,d){
