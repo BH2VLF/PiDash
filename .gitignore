@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地配置（口令不入库）
+.pi_config.env
+
+# 运行状态与日志
+*.log
+*.out
+power_log.txt
+.pi_panel_*
+
+# 数据与证书
+*.db
+*.csv
+*.bak
+*.pem
+*.key
+*.crt
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
